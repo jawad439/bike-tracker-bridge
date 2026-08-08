@@ -16,6 +16,11 @@ admin.initializeApp({
 
 const db = admin.database();
 
+// Root route to prevent "Cannot GET /" error
+app.get('/', (req, res) => {
+  res.send('Bike Tracker Bridge is running!');
+});
+
 app.post('/log', async (req, res) => {
   try {
     const csv = req.body.trim();
